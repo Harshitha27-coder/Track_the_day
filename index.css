@@ -1,0 +1,19 @@
+
+.container{
+    display:flex;
+    border-radius: 20px;
+    
+    
+    width: 500px;
+    justify-content: center;
+    margin: 500;
+    color: black;
+    padding: 124px;
+}
+h1{
+    justify-content: center;
+    align-items: centers;
+}
+h3{
+    align-items: center;
+}
