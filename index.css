@@ -1,19 +1,272 @@
 
-.container{
-    display:flex;
-    border-radius: 20px;
-    
-    
-    width: 500px;
-    justify-content: center;
-    margin: 500;
-    color: black;
-    padding: 124px;
+/* Import a clean modern font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-h1{
-    justify-content: center;
-    align-items: centers;
+
+/* Soft pastel gradient background (essential for glassmorphism) */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e2e0ea 0%, #d3dbe8 45%, #8da0b8 100%);
+  position: relative;
+  overflow-x: hidden;
+  padding: 24px;
 }
-h3{
-    align-items: center;
+
+/* Ambient glowing orbs behind the glass card */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  width: 300px;
+  height: 300px;
+  background: rgba(168, 85, 247, 0.4); /* Purple glow */
+  top: 15%;
+  left: 20%;
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  background: rgba(34, 211, 238, 0.4); /* Cyan glow */
+  bottom: 15%;
+  right: 20%;
+}
+
+/* Main Glass Container (targets your outer div) */
+body > div {
+  height: auto !important; /* Overrides h-64 in your HTML so content doesn't clip */
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+  padding: 36px 28px;
+  box-shadow: 
+    0 20px 50px rgba(31, 38, 135, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+/* Main Heading: MY TO DO DAILY CHECK LIST */
+#main {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+/* Subtitle: Organise your day , work in Zen Mode */
+#tag {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+/* Glass Task Input Box */
+#taskInput {
+  width: 100%;
+  padding: 14px 18px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 16px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+#taskInput::placeholder {
+  color: #64748b;
+}
+
+#taskInput:focus {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.18);
+}
+
+/* Task List Container */
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+/* Custom Glowing Checkbox */
+#check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+#check:checked {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+#check:checked::after {
+  content: "✓";
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Glowing Pill Button: ADD */
+#addBtn {
+  width: 100% !important;
+  height: auto !important;
+  margin: 12px 0 0 0 !important;
+  padding: 13px 24px !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #8b5cf6) !important;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 20px rgba(124, 58, 237, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+#addBtn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+#addBtn:active {
+  transform: translateY(1px);
+}
+
+/* Clean up extra spacing caused by <br> tags in your HTML */
+br {
+  display: none;
+}
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+/* Liquid Glass Pill Button: ADD */
+#addBtn {
+  position: relative;
+  overflow: hidden;
+  width: 100% !important;
+  height: auto !important;
+  margin: 12px 0 0 0 !important;
+  padding: 14px 24px !important;
+  border-radius: 9999px !important;
+  
+  /* Translucent liquid tint */
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.72) 0%,
+    rgba(168, 85, 247, 0.65) 50%,
+    rgba(34, 211, 238, 0.62) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  
+  /* Glass rim + inner specular thickness */
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    0 12px 28px rgba(124, 58, 237, 0.35),
+    0 4px 10px rgba(34, 211, 238, 0.25),
+    inset 0 2px 5px rgba(255, 255, 255, 0.75),
+    inset 0 -4px 10px rgba(79, 70, 229, 0.35);
+    
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+/* Curved top glossy highlight (creates the wet/glass dome look) */
+#addBtn::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  width: 88%;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Liquid shimmer sweep on hover */
+#addBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+#addBtn:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 16px 34px rgba(124, 58, 237, 0.45),
+    0 6px 14px rgba(34, 211, 238, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 12px rgba(79, 70, 229, 0.4);
+}
+
+#addBtn:hover::after {
+  left: 160%;
+}
+
+/* Soft jelly-like press feedback */
+#addBtn:active {
+  transform: translateY(1px) scale(0.985);
 }
